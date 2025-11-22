@@ -1,0 +1,38 @@
+{
+  "user_guide_file": "Template App Guide.pdf",
+  "app_name": "LSL Inlet App",
+  "app_version": "1_0",
+  "app_id": "058",
+  "version_id": "05810",
+  "validated_version_range": [
+    "3.20.1",
+    "4.1.0"
+  ],
+  "app_description": "This app accepts an LSL inlet from EMG for example",
+  "parameters_setting": [
+    [
+      "Save Options",
+      {
+        "source": "save_mode",
+        "title": "Save Mode",
+        "type": "combo",
+        "validation": [
+          "csv",
+          "h5",
+          "xlsx",
+          "none"
+        ],
+        "description": "Save file in specified format"
+      }
+    ]
+  ],
+  "user_fields": [
+    {"name": "time", "data_type": "float", "size": 1},
+    {"name": "emg_channel_1", "data_type": "float", "size": 1},
+    {"name": "emg_channel_2", "data_type": "float", "size": 1},
+    {"name": "emg_timestamp", "data_type": "float", "size": 1}
+  ],
+  "sensors": [],
+  "feedback": [],
+  "datarate": 100
+}

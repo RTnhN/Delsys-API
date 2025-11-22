@@ -15,6 +15,11 @@ class DataKernel():
         self.allcollectiondata = []
         self.channel1time = []
         self.channel_guids = []
+        self.realtime_callback = None
+
+    def set_realtime_callback(self, callback):
+        """Register a callback that receives raw channel data blocks"""
+        self.realtime_callback = callback
 
     def processData(self, data_queue):
         """Processes the data from the DelsysAPI and place it in the data_queue argument"""
@@ -35,6 +40,7 @@ class DataKernel():
                     pass
             except IndexError:
                 pass
+            self._emit_realtime_payload(outArr, False)
 
     def processYTData(self, data_queue):
         """Processes the data from the DelsysAPI and place it in the data_queue argument"""
@@ -58,6 +64,7 @@ class DataKernel():
                     pass
             except IndexError:
                 pass
+            self._emit_realtime_payload(outArr, True)
 
     def GetData(self):
         """ Check if data ready from DelsysAPI via Aero CheckDataQueue() - Return True if data is ready
@@ -83,6 +90,14 @@ class DataKernel():
                 print("Exception occured in GetData() - " + str(e))
         else:
             return None
+
+    def _emit_realtime_payload(self, outArr, is_yt):
+        if not outArr or not self.realtime_callback:
+            return
+        try:
+            self.realtime_callback(outArr, is_yt)
+        except Exception as exc:
+            print("WebSocket stream callback error: " + str(exc))
 
     def GetYTData(self):
         """ YT Data stream only available when passing 'True' to Aero Start() command i.e. TrigBase.Start(True)

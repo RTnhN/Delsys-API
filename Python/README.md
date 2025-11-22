@@ -25,6 +25,9 @@ Click the `Scan` button. This will add your sensor to the application's sensor l
 
 To begin the data stream and plotting, click the `Start` button. To stop the data stream and plotting, click the `Stop` button.
 
+### WebSocket Streaming
+Use the `Stream via WebSocket` toggle on the Collect Data screen to mirror all live samples to another machine. The default target is `ws://192.168.137.1:17837`, but both the IP address and port can be updated before clicking `Start`.
+
 
 ## Further Reference
 See the DelsysAPI Documentation [here](http://data.delsys.com/DelsysServicePortal/api/web-api/index.html).

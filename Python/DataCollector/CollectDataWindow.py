@@ -108,6 +108,39 @@ class CollectDataWindow(QWidget):
 
         buttonLayout.addLayout(triggerLayout)
 
+        websocketLayout = QVBoxLayout()
+        websocketLayout.setSpacing(2)
+        self.websocket_checkbox = QCheckBox('Stream via WebSocket')
+        self.websocket_checkbox.setStyleSheet('QCheckBox {color: white;}')
+        self.websocket_checkbox.setChecked(True)
+        websocketLayout.addWidget(self.websocket_checkbox)
+
+        wsTargetLayout = QHBoxLayout()
+        wsTargetLayout.setSpacing(5)
+        wsTargetLayout.setAlignment(Qt.AlignLeft)
+
+        ip_label = QLabel('IP:')
+        ip_label.setStyleSheet('QLabel {color: white;}')
+        wsTargetLayout.addWidget(ip_label)
+        self.websocket_ip_input = QLineEdit()
+        self.websocket_ip_input.setPlaceholderText('IP Address')
+        self.websocket_ip_input.setText(str(PlottingManagement.DEFAULT_WS_HOST))
+        self.websocket_ip_input.setStyleSheet('QLineEdit {color: white;background:#5d6b70;}')
+        wsTargetLayout.addWidget(self.websocket_ip_input)
+
+        port_label = QLabel('Port:')
+        port_label.setStyleSheet('QLabel {color: white;}')
+        wsTargetLayout.addWidget(port_label)
+        self.websocket_port_input = QLineEdit()
+        self.websocket_port_input.setPlaceholderText('Port')
+        self.websocket_port_input.setText(str(PlottingManagement.DEFAULT_WS_PORT))
+        self.websocket_port_input.setValidator(QIntValidator(1, 65535, self))
+        self.websocket_port_input.setStyleSheet('QLineEdit {color: white;background:#5d6b70;}')
+        wsTargetLayout.addWidget(self.websocket_port_input)
+
+        websocketLayout.addLayout(wsTargetLayout)
+        buttonLayout.addLayout(websocketLayout)
+
         # ---- Start Button
         self.start_button = QPushButton('Start', self)
         self.start_button.setToolTip('Start Sensor Stream')
@@ -348,6 +381,8 @@ class CollectDataWindow(QWidget):
         self.SensorListBox.addItems(number_and_names_str)
 
     def start_callback(self):
+        ws_settings = self.get_websocket_settings()
+        self.CallbackConnector.configure_websocket(*ws_settings)
         self.CallbackConnector.base.Start_Callback(self.starttriggercheckbox.isChecked(),
                                                    self.stoptriggercheckbox.isChecked())
         self.CallbackConnector.resetmetrics()
@@ -408,3 +443,17 @@ class CollectDataWindow(QWidget):
                 self.set_sensor_list_box(sensorList)
                 self.SensorModeList.setCurrentText(selMode)
                 self.SensorListBox.setCurrentRow(curItem)
+
+    def get_websocket_settings(self):
+        ws_enabled = self.websocket_checkbox.isChecked()
+        ws_ip = self.websocket_ip_input.text().strip() or str(PlottingManagement.DEFAULT_WS_HOST)
+
+        ws_port_text = self.websocket_port_input.text().strip()
+        if not ws_port_text:
+            ws_port = PlottingManagement.DEFAULT_WS_PORT
+        else:
+            try:
+                ws_port = int(ws_port_text)
+            except ValueError:
+                ws_port = PlottingManagement.DEFAULT_WS_PORT
+        return ws_enabled, ws_ip, ws_port

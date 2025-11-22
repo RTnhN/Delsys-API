@@ -1,0 +1,8 @@
+[1008/093719.547:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:108] CreateFile: The system cannot find the file specified. (0x2)
+[1008/093732.339:ERROR:third_party\crashpad\crashpad\client\crashpad_client_win.cc:869] not connected
+[1008/093732.478:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:108] CreateFile: The system cannot find the file specified. (0x2)
+[1008/093742.323:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:108] CreateFile: The system cannot find the file specified. (0x2)
+[1008/093753.172:ERROR:third_party\crashpad\crashpad\client\crashpad_client_win.cc:869] not connected
+[1008/093753.348:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:108] CreateFile: The system cannot find the file specified. (0x2)
+[1008/093802.153:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:108] CreateFile: The system cannot find the file specified. (0x2)
+[1008/093809.940:ERROR:third_party\crashpad\crashpad\client\crashpad_client_win.cc:869] not connected

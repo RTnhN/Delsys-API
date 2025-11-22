@@ -1,0 +1,11 @@
+{
+  "audio_prompts_enabled": true,
+  "feedback_enabled": true,
+  "last_connect_feedback": [],
+  "last_connect_sensors": [
+    "18:04:ED:FA:11:1E"
+  ],
+  "local_time": "2025-09-12-23-01-18",
+  "save_mode": "csv",
+  "trial_name": "template_run_25"
+}

@@ -30,6 +30,7 @@ class TrignoBase():
         self.TrigBase = AeroPy()
         self.collection_data_handler = collection_data_handler
         self.channel_guids = []
+        self.channel_metadata = []
         self.channelcount = 0
         self.pairnumber = 0
         self.csv_writer = CsvWriter()
@@ -116,6 +117,7 @@ class TrignoBase():
                 self.emgChannelsIdx = []
                 globalChannelIdx = 0
                 self.channel_guids = []
+                self.channel_metadata = []
 
                 for i in range(self.SensorCount):
 
@@ -135,10 +137,12 @@ class TrignoBase():
 
                             ch_guid = ch_object.Id
                             ch_type = str(ch_object.Type)
+                            sample_rate = round(selectedSensor.TrignoChannels[channel].SampleRate, 3)
 
                             get_all_channels = True
                             if get_all_channels:
                                 self.channel_guids.append(ch_guid)
+                                self._append_channel_metadata(selectedSensor, ch_object, ch_guid, ch_type, sample_rate)
                                 globalChannelIdx += 1
 
                                 #CSV Export Config
@@ -162,14 +166,12 @@ class TrignoBase():
                             if not get_all_channels:
                                 if ch_type == 'EMG':
                                     self.channel_guids.append(ch_guid)
+                                    self._append_channel_metadata(selectedSensor, ch_object, ch_guid, ch_type, sample_rate)
                                     self.csv_writer.h2_channels.append(
                                         ch_object.Name + " (" + str(ch_object.SampleRate) + ")")
                                     if channel > 0:
                                         self.csv_writer.h1_sensors.append(",")
                                     globalChannelIdx += 1
-
-
-                            sample_rate = round(selectedSensor.TrignoChannels[channel].SampleRate, 3)
                             print("----" + selectedSensor.TrignoChannels[channel].Name + " (" + str(sample_rate) + " Hz) " + str(selectedSensor.TrignoChannels[channel].Id))
                             self.channelcount += 1
                             self.channelobjects.append(channel)
@@ -201,6 +203,7 @@ class TrignoBase():
     def Stop_Callback(self):
         """Callback to stop the data stream"""
         self.collection_data_handler.pauseFlag = True
+        self.collection_data_handler.stop_websocket_stream()
         self.TrigBase.Stop()
         print("Data Collection Complete")
         self.csv_writer.data = self.collection_data_handler.DataHandler.allcollectiondata
@@ -229,3 +232,14 @@ class TrignoBase():
         sensor = self.TrigBase.GetSensorObject(curSensor)
         if mode == setMode:
             print("(" + str(sensor.PairNumber) + ") " + str(sensor.FriendlyName) +" Mode Change Successful")
+
+    def _append_channel_metadata(self, sensor, channel_obj, guid, ch_type, sample_rate):
+        channel_info = {
+            'guid': str(guid),
+            'sensor_name': str(sensor.FriendlyName),
+            'sensor_pair': sensor.PairNumber,
+            'channel_name': str(channel_obj.Name),
+            'channel_type': ch_type,
+            'sample_rate': sample_rate
+        }
+        self.channel_metadata.append(channel_info)
